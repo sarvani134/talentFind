@@ -1,0 +1,56 @@
+﻿TALENTFIND - DEVELOPMENT CHANGES
+================================
+
+Documentation scope
+-------------------
+This document records the changes currently visible in the project compared with the latest Git commit (6c8884e, "added server and MVC folders"). It describes the working-tree edits and newly added files inspected on 21 December 2026. Earlier changes already included in that commit are outside this summary.
+
+STEP 1 - Add Clerk authentication to the frontend
+-------------------------------------------------
+1. Added the @clerk/react package to the frontend dependencies and updated the frontend lockfile.
+2. Updated frontend/src/main.jsx to import ClerkProvider and wrap the React application with it.
+3. Kept React StrictMode enabled around the provider and application.
+4. Updated frontend/src/App.jsx to import Clerk UI components: Show, SignInButton, SignUpButton, and UserButton.
+5. Replaced the default Vite starter screen with a simple heading and authentication controls:
+   - Signed-out visitors see sign-in and sign-up buttons.
+   - Signed-in users see the Clerk user button.
+6. Added frontend/.env with the Clerk publishable-key setting. The key value is intentionally not copied into this documentation.
+
+STEP 2 - Prepare the backend for MongoDB
+----------------------------------------
+1. Added backend/src/lib/db.js with a connectDB function that uses Mongoose to connect using the MONGODB_URL environment variable.
+2. The database helper logs the connected database name and catches/logs connection errors.
+3. Updated backend/src/server.js to load environment settings with dotenv and import the database helper.
+4. Set Node's DNS resolver addresses to Google DNS (8.8.8.8 and 8.8.4.4).
+5. Kept the GET / route, which logs and returns a welcome message.
+6. Changed startup so the server connects to MongoDB before it starts listening on the configured PORT.
+7. Added backend/.env settings for the port and MongoDB URL. Secret values are not copied here.
+
+STEP 3 - Add a separate Clerk React starter folder
+-------------------------------------------------
+1. Added frontend/clerk-react as a separate Clerk/React starter scaffold, including its package files, Vite and TypeScript configuration, starter source, and assets.
+2. This folder is separate from the main frontend entry point described above.
+
+Current application flow
+------------------------
+Frontend: main.jsx mounts App inside ClerkProvider. App displays Clerk sign-in/sign-up controls to signed-out visitors and a user control to signed-in users.
+
+Backend: server.js loads configuration, connects to MongoDB through lib/db.js, and then starts the Express server on PORT. The root route responds with a welcome message.
+
+Configuration required to run
+-----------------------------
+Frontend environment: VITE_CLERK_PUBLISHABLE_KEY
+Backend environment: PORT and MONGODB_URL
+------------------------------------------------
+STEP_4
+If we want to save the users how have logged in ur website and want to store 
+it in the database we use __INNGEST__
+WE use webhooks 
+are msgs send when something is happend , here something is when user is created using clerk
+--------------------------------------
+STEP 5
+npx inngest-cli@latest dev
+to connect the clerk to inngest
+
+
+End of documentation
