@@ -17,7 +17,7 @@ const app=express()
 app.use(express.json())
 app.use(cors())
 // register ingest functions
-app.use("/api/ingest",serve({
+app.use("/api/inngest",serve({
     client:inngest,
     functions:[syncUser,deleteUser]
 }))
