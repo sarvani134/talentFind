@@ -4,8 +4,9 @@ import { connectDB } from "./db.js";
 
 export const inngest = new Inngest({
   id: "my-app",
-//   isDev: true,
+
 });
+//   isDev: true,
 
 
 // CREATE / SYNC USER
