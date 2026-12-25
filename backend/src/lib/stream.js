@@ -14,20 +14,21 @@ export const chatClient=StreamChat.getInstance(process.env.STREAM_API_KEY,proces
 export const upsertUser=async(userData)=>{
     try{
         await chatClient.upsertUser(userData)
-                return userData
+        console.log(`User ${userData.id} added or updated in Stream successfully`)
+        return userData
     }
     catch(err){
-        console.log(err)
+        console.error(`Failed to add or update user ${userData.id} in Stream:`, err)
+        throw err
     }
 }
 
-export const deleteStreamUser=async(userId)=>{
-    try{
-        await chatClient.deleteUser(userId)
-                console.log(`stream user deleted...`)
+export const deleteStreamUser = async (userId) => {
+    try {
+        await chatClient.deleteUser(userId);
+        console.log("Stream user deleted:", userId);
+    } catch (err) {
+        console.error("Stream deletion failed:", err);
+        throw err;
     }
-    catch(err){
-        console.log(err)
-    }
-}
-
+};

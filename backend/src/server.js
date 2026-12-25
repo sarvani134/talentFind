@@ -41,6 +41,30 @@ app.get("/api/users/:id", async (req, res) => {
         });
     }
 });
+import { chatClient } from "./lib/stream.js";
+
+app.get("/api/test-stream", async (req, res) => {
+    try {
+        const response = await chatClient.queryUsers(
+            {},
+            {},
+            { limit: 10 }
+        );
+
+        res.json({
+            success: true,
+            users: response.users
+        });
+
+    } catch (error) {
+        console.error("Stream test failed:", error);
+
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
 app.get("/",(req,res)=>{
     console.log("welcome home");
     res.send(` welcome home`)
