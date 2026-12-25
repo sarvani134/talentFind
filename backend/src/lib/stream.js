@@ -1,5 +1,5 @@
 
-import {StreamChat} from "stream-chat"
+import { StreamClient } from "@stream-io/node-sdk"
 import dotenv from "dotenv"
 dotenv.config()
 console.log("API KEY exists:", !!process.env.STREAM_API_KEY);
@@ -9,15 +9,14 @@ if(!process.env.STREAM_API_KEY || !process.env.STREAM_API_SECRET){
     throw new Error("Missing Stream environment variables"); 
 }
 
-export const chatClient=StreamChat.getInstance(process.env.STREAM_API_KEY,process.env.STREAM_API_SECRET)
-// uspsert means update and insert
-export const upsertUser=async(userData)=>{
+export const chatClient = new StreamClient(
+    process.env.STREAM_API_KEY,
+    process.env.STREAM_API_SECRET
+)
+
+export const upsertUser = async (userData) => {
     try{
-        await chatClient.updateUsers({
-            users: {
-                [userData.id]: userData
-            }
-        })
+        await chatClient.upsertUsers([userData])
         console.log(`User ${userData.id} added or updated in Stream successfully`)
         return userData
     }
@@ -29,7 +28,7 @@ export const upsertUser=async(userData)=>{
 
 export const deleteStreamUser = async (userId) => {
     try {
-        await chatClient.deleteUser(userId);
+        await chatClient.deleteUsers({ user_ids: [userId] });
         console.log("Stream user deleted:", userId);
     } catch (err) {
         console.error("Stream deletion failed:", err);
