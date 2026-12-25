@@ -9,7 +9,7 @@ if(!process.env.STREAM_API_KEY || !process.env.STREAM_API_SECRET){
     throw new Error("Missing Stream environment variables"); 
 }
 
-export const chatClient=StreamChat.getInstance(process.env.STREAM_API_KEY2,process.env.STREAM_API_SECRET2)
+export const chatClient=StreamChat.getInstance(process.env.STREAM_API_KEY,process.env.STREAM_API_SECRET)
 // uspsert means update and insert
 export const upsertUser=async(userData)=>{
     try{
