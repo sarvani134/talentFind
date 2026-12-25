@@ -2,6 +2,8 @@
 import {StreamChat} from "stream-chat"
 import dotenv from "dotenv"
 dotenv.config()
+console.log("API KEY exists:", !!process.env.STREAM_API_KEY);
+console.log("API SECRET exists:", !!process.env.STREAM_API_SECRET);
 if(!process.env.STREAM_API_KEY || !process.env.STREAM_API_SECRET){
     console.log("doesnt contain the req environment variables")
     throw new Error("Missing Stream environment variables"); 
