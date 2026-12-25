@@ -51,6 +51,10 @@ are msgs send when something is happend , here something is when user is created
 STEP 5
 npx inngest-cli@latest dev
 to connect the clerk to inngest
+-----------------
+STEP 6 
+stream is used for chat applications 
+
 
 
 End of documentation

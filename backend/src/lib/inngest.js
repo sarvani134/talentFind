@@ -1,6 +1,7 @@
 import { Inngest } from "inngest";
 import User from "../models/User.js";
 import { connectDB } from "./db.js";
+import { deleteStreamUser, upsertUser } from "./stream.js";
 
 export const inngest = new Inngest({
   id: "my-app",
@@ -59,7 +60,11 @@ export const syncUser = inngest.createFunction(
             );
 
             console.log("USER SAVED SUCCESSFULLY:", savedUser);
-
+                await upsertUser({
+                    id:savedUser.clerkId.toString(),
+                    name:savedUser.name,
+                    image:savedUser.profileImage
+                })
             return {
                 success: true,
                 clerkId: id
@@ -91,8 +96,8 @@ export const deleteUser = inngest.createFunction(
         });
 
         console.log("User deletion result:", result);
+        await deleteStreamUser(id.toString())
 
         return { success: true };
     }
 );
-export const functions = [syncUser, deleteUser];
