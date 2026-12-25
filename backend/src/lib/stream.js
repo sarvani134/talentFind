@@ -13,7 +13,11 @@ export const chatClient=StreamChat.getInstance(process.env.STREAM_API_KEY2,proce
 // uspsert means update and insert
 export const upsertUser=async(userData)=>{
     try{
-        await chatClient.upsertUser(userData)
+        await chatClient.updateUsers({
+            users: {
+                [userData.id]: userData
+            }
+        })
         console.log(`User ${userData.id} added or updated in Stream successfully`)
         return userData
     }
