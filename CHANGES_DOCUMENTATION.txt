@@ -54,6 +54,8 @@ to connect the clerk to inngest
 -----------------
 STEP 6 
 stream is used for chat applications 
+DEPLOY THE APP AGAIN FOR THE STREAM CHANGES
+STEP 7
 
 
 
