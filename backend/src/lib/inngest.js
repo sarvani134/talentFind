@@ -62,7 +62,7 @@ export const syncUser = inngest.createFunction(
             console.log("USER SAVED SUCCESSFULLY:", savedUser);
                 await upsertUser({
                     id:savedUser.clerkId.toString(),
-                    name:savedUser.name,
+                    name:savedUser.username,
                     image:savedUser.profileImage
                 })
             return {
