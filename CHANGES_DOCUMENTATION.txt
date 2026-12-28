@@ -56,6 +56,10 @@ STEP 6
 stream is used for chat applications 
 DEPLOY THE APP AGAIN FOR THE STREAM CHANGES
 STEP 7
+Adding the clerk middleware
+stream-chat is for the frontend , I mean using that messaging feature , chat videocall and all
+stream-chat@io-...
+It is used to generate the tokens , which allows permission to access the features
 
 
 
