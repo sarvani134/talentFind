@@ -35,14 +35,15 @@ export const endSession=async(req,res)=>{
               return res.status(403).json({msg:"session is already completed"})
          }
          
-            session.status="completed"
-            await session.save()
+            
             // for deleting the video call
             const call=streamClient.video.call("default",session.callId)
             await call.delete({hard:true})
             // for deleting the chat channel
             const channel=chatClient.channel("messaging",session.callId)
             await channel.delete()
+            session.status="completed"
+            await session.save()
               return res.status(200).json({msg:"session is successfully ended"})
 
     }
@@ -65,6 +66,9 @@ export const joinSession=async(req,res)=>{
                  
                 return res.status(404).json({msg:"Room is full"})
 
+                        }
+                        if(session.host.toString()==userId.toString()){
+                               return res.status(404).json({msg:"Host cannot join as a participant"})
                         }
                         session.participant=userId
                         await session.save()
