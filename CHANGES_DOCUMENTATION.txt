@@ -60,6 +60,8 @@ Adding the clerk middleware
 stream-chat is for the frontend , I mean using that messaging feature , chat videocall and all
 stream-chat@io-...
 It is used to generate the tokens , which allows permission to access the features
+STREAM CLIENT is used for video calling -> new StreamClient()
+CHAT CLIENT is used for chat functionality->StreamClient.getInstance()
 
 
 

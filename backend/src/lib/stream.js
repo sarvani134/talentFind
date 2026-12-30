@@ -13,6 +13,8 @@ export const chatClient = new StreamClient(
     process.env.STREAM_API_KEY,
     process.env.STREAM_API_SECRET
 )
+// this is for the video calls
+export const streamClient=new StreamClient(process.env.STREAM_API_KEY,process.env.STREAM_API_SECRET)
 
 export const upsertUser = async (userData) => {
     try{
