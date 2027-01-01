@@ -1,0 +1,203 @@
+﻿.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  color: #202d42;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-visual {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f8fbfd;
+}
+
+.brand {
+  position: absolute;
+  z-index: 1;
+  top: 34px;
+  left: 5.7%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #087596;
+  font-size: clamp(23px, 2.3vw, 40px);
+  font-weight: 700;
+  letter-spacing: 8px;
+}
+
+.brand-mark {
+  font-size: 65px;
+  line-height: .8;
+  font-weight: 400;
+}
+
+.login-visual > img {
+  position: absolute;
+  width: 96%;
+  height: 82%;
+  left: 2%;
+  bottom: 4%;
+  object-fit: contain;
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 7%;
+}
+
+.login-content {
+  width: 100%;
+  max-width: 610px;
+}
+
+.login-content h1 {
+  margin: 0 0 22px;
+  color: #202d42;
+  font-size: clamp(30px, 2.5vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.login-subtitle {
+  color: #586276;
+  font-size: 20px;
+  margin: 0 0 48px;
+}
+
+.login-tabs {
+  display: flex;
+  justify-content: center;
+  width: 260px;
+  margin: 0 auto 27px;
+  border-bottom: 2px solid #e5e9ed;
+}
+
+.login-tabs button {
+  width: 50%;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  color: #a3aab5;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-tabs button.active { color: #202d42; border-bottom-color: #087596; }
+.login-fields { display: flex; flex-direction: column; gap: 11px; }
+.login-fields label { margin-top: 0; color: #202d42; font-size: 18px; font-weight: 700; }
+.login-fields input {
+  width: 100%;
+  height: 57px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  margin-bottom: 12px;
+  border: 2px solid #dfe4e9;
+  border-radius: 11px;
+  color: #202d42;
+  background: #fff;
+  font: inherit;
+  font-size: 19px;
+}
+.login-fields input::placeholder { color: #737e8e; opacity: 1; }
+
+.login-options { display: flex; align-items: center; justify-content: space-between; margin: 3px 0 58px; }
+.login-options label { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.login-options input { width: 21px; height: 21px; accent-color: #087596; }
+.login-options > button, .signup-prompt button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #087596;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+.login-options > button { font-size: 18px; }
+.signup-prompt { margin: 0 0 24px; color: #586276; font-size: 18px; }
+.signup-prompt button { font-size: inherit; }
+.submit-login {
+  width: 100%;
+  height: 62px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #087596;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.submit-login:hover { background: #066783; }
+.signed-in-user { margin-top: 20px; }
+
+/* Keep Clerk's real sign-in form simple and in the same teal style. */
+.clerk-login-root {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.clerk-login-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  padding: 22px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.clerk-login-hidden { display: none; }
+.clerk-login-social {
+  min-height: 54px;
+  border: 1px solid #dfe4e9;
+  border-radius: 10px;
+  color: #202d42;
+  font-size: 17px;
+}
+.clerk-login-input {
+  min-height: 54px;
+  border: 2px solid #dfe4e9;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.clerk-login-submit {
+  min-height: 58px;
+  border-radius: 10px;
+  background: #087596;
+  font-size: 19px;
+}
+.clerk-login-link { color: #087596; }
+
+/* The panel heading and Clerk card share one centered column. */
+.login-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-content > h1,
+.login-content > .login-subtitle { width: 100%; }
+
+@media (max-width: 850px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-visual { min-height: 280px; height: 34vh; }
+  .brand { top: 20px; left: 6%; font-size: 25px; }
+  .brand-mark { font-size: 45px; }
+  .login-visual > img { height: 83%; width: 90%; left: 5%; bottom: 0; }
+  .login-panel { padding: 42px 7% 55px; }
+}
+
+@media (max-width: 480px) {
+  .login-subtitle { font-size: 16px; margin-bottom: 32px; }
+  .login-options { margin-bottom: 40px; gap: 12px; }
+  .login-options label, .login-options > button, .signup-prompt { font-size: 15px; }
+}
